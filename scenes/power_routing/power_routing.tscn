@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dpwrr3ut1ng5x"]
+
+[ext_resource type="Script" path="res://scenes/power_routing/power_routing.gd" id="1_pwrrt1"]
+
+[node name="PowerRouting" type="Node2D"]
+script = ExtResource("1_pwrrt1")

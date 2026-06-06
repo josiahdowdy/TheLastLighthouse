@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cst4rchmb9x2k"]
+
+[ext_resource type="Script" path="res://scenes/star_chamber/star_chamber.gd" id="1_starch1"]
+
+[node name="StarChamber" type="Node2D"]
+script = ExtResource("1_starch1")

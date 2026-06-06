@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bxx4k7mh9pq3n"]
+
+[ext_resource type="Script" path="res://scenes/lighthouse/lighthouse.gd" id="1_lhse01"]
+
+[node name="Lighthouse" type="Node2D"]
+script = ExtResource("1_lhse01")

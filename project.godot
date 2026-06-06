@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="godot-game-template"
+config/name="The Last Lighthouse"
 config/version="0.0.1"
 run/main_scene="res://scenes/menu/menu.tscn"
 config/features=PackedStringArray("4.2")
@@ -25,6 +25,9 @@ Game="*res://addons/ggt-core/game.gd"
 Transitions="*res://addons/ggt-core/transitions/transitions.tscn"
 Scenes="*res://addons/ggt-core/scenes/scenes.gd"
 Utils="*res://addons/ggt-core/utils/utils.gd"
+PowerGrid="*res://autoloads/power_grid.gd"
+StarEnergy="*res://autoloads/star_energy.gd"
+Keeper="*res://autoloads/keeper.gd"
 
 [category]
 
