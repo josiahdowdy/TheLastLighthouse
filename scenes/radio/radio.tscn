@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://radio_desk_rm1"]
+
+[ext_resource type="Script" path="res://scenes/radio/radio.gd" id="1_radio1"]
+
+[node name="RadioDesk" type="Node2D"]
+script = ExtResource("1_radio1")

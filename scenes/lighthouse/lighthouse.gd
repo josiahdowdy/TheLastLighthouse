@@ -3,10 +3,10 @@ extends Node2D
 const ROOMS: Array[Dictionary] = [
 	{"id": "star_chamber", "label": "Star Chamber",  "hint": "tend the star",      "scene": "res://scenes/star_chamber/star_chamber.tscn",   "system": ""},
 	{"id": "lens_room",    "label": "Lens Room",     "hint": "route the power",    "scene": "res://scenes/power_routing/power_routing.tscn", "system": "lens"},
-	{"id": "radio",        "label": "Radio Desk",    "hint": "listen & transmit",  "scene": "",                                              "system": "radio"},
-	{"id": "garden",       "label": "Garden",        "hint": "grow & tend",        "scene": "",                                              "system": "grow_lights"},
-	{"id": "quarters",     "label": "Quarters",      "hint": "rest & keep",        "scene": "",                                              "system": "quarters"},
-	{"id": "archive",      "label": "Archive",       "hint": "read the walls",     "scene": "",                                              "system": "reading_lamp"},
+	{"id": "radio",        "label": "Radio Desk",    "hint": "listen & transmit",  "scene": "res://scenes/radio/radio.tscn",                 "system": "radio"},
+	{"id": "garden",       "label": "Garden",        "hint": "grow & tend",        "scene": "res://scenes/garden/garden.tscn",               "system": "grow_lights"},
+	{"id": "quarters",     "label": "Quarters",      "hint": "rest & keep",        "scene": "res://scenes/quarters/quarters.tscn",           "system": "quarters"},
+	{"id": "archive",      "label": "Archive",       "hint": "read the walls",     "scene": "res://scenes/archive/archive.tscn",             "system": "reading_lamp"},
 ]
 
 var _screen_size: Vector2
@@ -72,11 +72,9 @@ func _draw_star_display() -> void:
 	var cy: float = _screen_size.y * 0.20
 	var pulse: float = 1.0 + 0.10 * sinf(_star_pulse)
 	var r: float = 36.0 * pulse
-
 	for i in range(5, 0, -1):
 		draw_circle(Vector2(cx, cy), r * (1.3 + i * 0.38),
 			Color(0.88, 0.22 * e, 0.04, 0.055 * e / i))
-
 	var sc: Color = Color(lerpf(0.28, 0.80, e), lerpf(0.04, 0.18, e), lerpf(0.03, 0.10, e))
 	draw_circle(Vector2(cx, cy), r, sc)
 	draw_circle(Vector2(cx, cy), r * 0.42, Color(1.0, lerpf(0.45, 0.90, e), 0.28))
@@ -89,7 +87,6 @@ func _draw_title() -> void:
 	var tw: float = font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, ts).x
 	draw_string(font, Vector2((_screen_size.x - tw) * 0.5, _screen_size.y * 0.34),
 		title, HORIZONTAL_ALIGNMENT_LEFT, -1, ts, Color(0.88, 0.82, 0.70))
-
 	var sub: String = StarEnergy.get_act_name()
 	var ss: int = 13
 	var sw: float = font.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, ss).x
@@ -103,7 +100,6 @@ func _draw_energy_bar() -> void:
 	var bh: float   = 5.0
 	var bx: float   = (_screen_size.x - bw) * 0.5
 	var by: float   = _screen_size.y * 0.42
-
 	draw_rect(Rect2(bx, by, bw, bh), Color(0.18, 0.16, 0.13))
 	draw_rect(Rect2(bx, by, bw * e, bh), Color(lerpf(0.28, 0.85, e), lerpf(0.04, 0.22, e), 0.04))
 	if draw > 0.001:
@@ -116,36 +112,23 @@ func _draw_rooms() -> void:
 		var room: Dictionary = ROOMS[i]
 		var rect: Rect2      = _room_rects[i]
 		var hovering: bool   = i == _hover_idx
-		var has_scene: bool  = room["scene"] != ""
 		var sys: String      = room["system"]
 		var powered: bool    = sys == "" or PowerGrid.is_powered(sys)
-
-		# card bg
 		var bg_a: float = 0.20 if hovering else 0.11
 		draw_rect(rect, Color(0.85, 0.72, 0.48, bg_a if powered else bg_a * 0.5))
-
-		# border
 		var bc: Color = Color(0.72, 0.56, 0.30, 0.55 if powered else 0.22)
 		draw_rect(rect, bc, false, 1.0)
-
-		# power dot
 		if sys != "":
 			var dc: Color = Color(0.92, 0.68, 0.22) if powered else Color(0.28, 0.25, 0.22)
 			draw_circle(Vector2(rect.position.x + 22, rect.get_center().y), 5.0, dc)
-
-		# room label
 		var lx: float = rect.position.x + (44.0 if sys != "" else 20.0)
-		var lc: Color = Color(0.88, 0.82, 0.70) if has_scene else Color(0.48, 0.43, 0.36)
 		draw_string(font, Vector2(lx, rect.get_center().y + 5),
-			room["label"], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, lc)
-
-		# hint / coming-soon
-		var hint_str: String = room["hint"] if has_scene else "— soon"
-		var hint_col: Color  = Color(0.58, 0.52, 0.40, 0.65) if has_scene else Color(0.40, 0.36, 0.30, 0.55)
+			room["label"], HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(0.88, 0.82, 0.70))
+		var hint_str: String = room["hint"]
 		var hint_size: int   = 12
 		var hw: float = font.get_string_size(hint_str, HORIZONTAL_ALIGNMENT_LEFT, -1, hint_size).x
 		draw_string(font, Vector2(rect.position.x + rect.size.x - hw - 14, rect.get_center().y + 5),
-			hint_str, HORIZONTAL_ALIGNMENT_LEFT, -1, hint_size, hint_col)
+			hint_str, HORIZONTAL_ALIGNMENT_LEFT, -1, hint_size, Color(0.58, 0.52, 0.40, 0.65))
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:

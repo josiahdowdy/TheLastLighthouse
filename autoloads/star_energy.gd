@@ -4,14 +4,12 @@ signal energy_changed(new_energy: float)
 signal act_changed(new_act: int)
 signal star_died
 
-# How fast the star loses energy per second at zero draw.
-# At full draw the rate is doubled.  One full game (~30 min) = 0.0006/s base.
 const BASE_DRAIN_RATE: float = 0.0006
 const ACT_THRESHOLDS: Array[float] = [0.80, 0.60, 0.35, 0.15]
 
-var energy: float = 1.0
-var act: int = 1
-var drain_paused: bool = false
+var energy: float       = 1.0
+var act: int            = 1
+var drain_paused: bool  = false
 
 func _process(delta: float) -> void:
 	if drain_paused:
@@ -30,6 +28,10 @@ func _set_energy(val: float) -> void:
 	_check_act()
 	if energy <= 0.0:
 		star_died.emit()
+		call_deferred("_navigate_to_ending")
+
+func _navigate_to_ending() -> void:
+	Game.change_scene_to_file("res://scenes/ending/ending.tscn", {})
 
 func _check_act() -> void:
 	var new_act: int = 5
@@ -43,6 +45,11 @@ func _check_act() -> void:
 
 func tend(amount: float) -> void:
 	_set_energy(energy + amount)
+
+func reset() -> void:
+	act           = 1
+	drain_paused  = false
+	_set_energy(1.0)
 
 func get_act_name() -> String:
 	match act:

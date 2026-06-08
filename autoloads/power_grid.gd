@@ -54,6 +54,11 @@ func is_powered(system_id: String) -> bool:
 func get_all_states() -> Dictionary:
 	return _state.duplicate()
 
+func reset() -> void:
+	for key in _state:
+		_state[key] = false
+	power_changed.emit("", false)
+
 func _trim_to_capacity() -> void:
 	var powered: Array[String] = []
 	for sys_id in _state:
