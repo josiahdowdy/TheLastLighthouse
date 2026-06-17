@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Last Lighthouse · Art Bible & Mechanics</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+:root {
+  --paper: #f4f1e8;
+  --paper2: #ece7da;
+  --ink: #1a1510;
+  --ink2: #3a3228;
+  --faded: #7a6e5e;
+  --gold: #c8922a;
+  --amber: #c4622d;
+  --blue: #4a7fa8;
+  --pink: #d4607a;
+  --violet: #7a5caa;
+  --teal: #3a8a7a;
+  --red: #c03030;
+  --green: #5a8a3a;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:#241c14;
+  font-family:'Crimson Pro',serif;
+  color:var(--ink);
+  overflow-x:hidden;
+}
+.page {
+  background:var(--paper);
+  background-image:
+    radial-gradient(circle at 15% 85%, rgba(200,146,42,0.05) 0%, transparent 50%),
+    radial-gradient(circle at 85% 15%, rgba(74,127,168,0.04) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  max-width:960px;
+  margin:0 auto 4px;
+  padding:4rem 3.5rem;
+  position:relative;
+  overflow:hidden;
+  border-left:1px solid rgba(100,80,50,0.15);
+  border-right:1px solid rgba(100,80,50,0.15);
+}
+.page::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image:radial-gradient(circle, rgba(100,80,50,0.16) 1px, transparent 1px);
+  background-size:22px 22px;
+  pointer-events:none;
+}
+h1 { font-family:'Caveat',cursive; font-size:clamp(2.4rem,6vw,3.6rem); font-weight:700; line-height:1.05; }
+h2 { font-family:'Caveat',cursive; font-size:clamp(1.7rem,4vw,2.5rem); font-weight:600; margin-bottom:0.5rem; }
+h3 { font-family:'Caveat',cursive; font-size:1.5rem; font-weight:600; color:var(--ink2); }
+h4 { font-family:'Caveat',cursive; font-size:1.2rem; font-weight:600; }
+p { font-size:1rem; line-height:1.7; color:var(--ink2); margin-bottom:1rem; }
+.tag { font-family:'Caveat',cursive; font-size:0.85rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--amber); margin-bottom:0.5rem; display:block; }
+.anno { font-family:'Caveat',cursive; font-size:1rem; color:var(--faded); font-style:italic; }
+.inner { position:relative; z-index:1; }
+.divider { margin:2.5rem 0; height:1px; position:relative; }
+.divider::before { content:''; position:absolute; left:0; right:25%; top:0; height:1px; background:var(--faded); opacity:0.35; clip-path:polygon(0 0,100% 30%,100% 70%,0 100%); }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:start; margin:1.5rem 0; }
+.three { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem; align-items:start; margin:1.5rem 0; }
+.label { font-family:'Caveat',cursive; font-size:0.85rem; color:var(--faded); text-align:center; margin-top:0.4rem; font-style:italic; }
+.card { padding:1.3rem; background:rgba(26,21,16,0.03); border:1px solid rgba(100,80,50,0.15); position:relative; }
+.insc { font-family:'Caveat',cursive; font-size:1.05rem; color:var(--ink2); line-height:1.55; padding-left:1.3rem; border-left:2px solid var(--faded); margin:1rem 0 1rem 1.5rem; opacity:0.85; }
+.swatch-row { display:flex; gap:0; margin:1rem 0; height:60px; border-radius:3px; overflow:hidden; border:1px solid rgba(100,80,50,0.2); }
+.sw { flex:1; display:flex; align-items:flex-end; justify-content:center; padding-bottom:4px; font-family:'JetBrains Mono',monospace; font-size:0.55rem; color:rgba(255,255,255,0.7); }
+.mech { display:grid; grid-template-columns:80px 1fr 90px; gap:1.2rem; padding:1.4rem 0; border-bottom:1px solid rgba(100,80,50,0.12); align-items:start; }
+.fun-meter { font-family:'JetBrains Mono',monospace; font-size:0.6rem; text-align:right; }
+.dots { letter-spacing:1px; }
+.priority { display:inline-block; font-family:'Caveat',cursive; font-size:0.85rem; padding:0.1rem 0.6rem; border-radius:3px; margin-top:0.3rem; }
+.p-core { background:rgba(196,98,45,0.15); border:1px solid rgba(196,98,45,0.35); color:var(--amber); }
+.p-second { background:rgba(74,127,168,0.12); border:1px solid rgba(74,127,168,0.3); color:var(--blue); }
+.p-stretch { background:rgba(122,92,170,0.12); border:1px solid rgba(122,92,170,0.3); color:var(--violet); }
+@media(max-width:680px){ .two,.three{grid-template-columns:1fr;} .mech{grid-template-columns:1fr;} .page{padding:2rem 1.4rem;} }
+</style>
+</head>
+<body>
+
+<!-- ════════ PAGE 1 · ART BIBLE COVER + PHILOSOPHY ════════ -->
+<div class="page">
+<div class="inner">
+  <span class="tag">The Last Lighthouse · Art Bible</span>
+  <h1>The Look of the Light</h1>
+  <p class="anno">How your sketchbook becomes a playable world — environments, props, decay states, and the 2D/3D seam.</p>
+
+  <div class="divider"></div>
+
+  <h2>The One Rule</h2>
+  <div class="card" style="border-left:3px solid var(--amber); margin:1rem 0;">
+    <p style="font-size:1.1rem; margin:0;"><strong>Everything is drawn by a hand that believes.</strong> No clean vectors. No perfect circles. Every line should look like it was inked while praying. Wobble is sacred. The dot-grid sketchbook paper is the literal substrate of the Lighthouse — the player is moving <em>through your notebook.</em></p>
+  </div>
+
+  <p>The aesthetic has a name we'll use across the team: <strong>"Devotional Doodle Sci-Fi."</strong> Three forces held in tension:</p>
+
+  <div class="three">
+    <div class="card">
+      <h4 style="color:var(--amber);">Devotional</h4>
+      <p style="font-size:0.9rem; margin:0;">Text woven into bodies and walls. Scripture as architecture. The reverent wobble of a hand-drawn line. Illuminated-manuscript energy.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--blue);">Doodle</h4>
+      <p style="font-size:0.9rem; margin:0;">Organic creatures, flowing ink, things that are half-organism half-object. Spirals, hatching, faces that emerge from forms. Loose, alive, unpolished.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--violet);">Sci-Fi</h4>
+      <p style="font-size:0.9rem; margin:0;">A lighthouse-ship in deep void. Containment lattices, signal desks, failing reactors — but all rendered through the doodle hand, never slick.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h2>Master Color Script</h2>
+  <p>Pulled directly from your pages: the warm reds and golds of the star, the cold blue of the void, the pink/violet of the spirit-creatures, the green of growth. The palette <em>drains</em> as the star dies.</p>
+
+  <h4 style="margin-top:1rem;">Act 1 — The star is bright</h4>
+  <div class="swatch-row">
+    <div class="sw" style="background:#c03030;">star red</div>
+    <div class="sw" style="background:#e8a030;">flame gold</div>
+    <div class="sw" style="background:#c4622d;">amber</div>
+    <div class="sw" style="background:#4a7fa8;">void blue</div>
+    <div class="sw" style="background:#d4607a;">spirit pink</div>
+    <div class="sw" style="background:#5a8a3a;">growth green</div>
+    <div class="sw" style="background:#f4f1e8;color:#888;">paper</div>
+  </div>
+
+  <h4 style="margin-top:1rem;">Act 3 — The star is dimming</h4>
+  <div class="swatch-row">
+    <div class="sw" style="background:#8a2828;">dim red</div>
+    <div class="sw" style="background:#a8782a;">tarnish gold</div>
+    <div class="sw" style="background:#8a5030;">rust</div>
+    <div class="sw" style="background:#345a78;">deep void</div>
+    <div class="sw" style="background:#9a5060;">faded pink</div>
+    <div class="sw" style="background:#4a6a32;">dull green</div>
+    <div class="sw" style="background:#e0dccf;color:#888;">grey paper</div>
+  </div>
+
+  <h4 style="margin-top:1rem;">Act 5 — Near darkness (color returns only as light)</h4>
+  <div class="swatch-row">
+    <div class="sw" style="background:#3a1410;">embers</div>
+    <div class="sw" style="background:#5a4420;">ash gold</div>
+    <div class="sw" style="background:#2a2030;">night</div>
+    <div class="sw" style="background:#1a2838;">black blue</div>
+    <div class="sw" style="background:#c8922a;">★ the only glow</div>
+    <div class="sw" style="background:#0a0810;color:#aaa;">void</div>
+  </div>
+
+  <p class="anno" style="margin-top:1rem;">Implementation: a single global shader uniform <code style="font-family:'JetBrains Mono';font-size:0.85rem;">star_energy</code> (1.0 → 0.0) drives a color-grade LUT. The whole world desaturates and cools as one. You never touch individual room colors — the star does it for you.</p>
+</div>
+</div>
+
+<!-- ════════ PAGE 2 · ENVIRONMENT STYLE SHEET ════════ -->
+<div class="page">
+<div class="inner">
+  <span class="tag">Art Bible · 01</span>
+  <h2>Environment Style — The Rooms as Drawings</h2>
+  <p>Each room is a hand-inked plate with 3–4 parallax layers. Here's the Lens Room rendered three ways so the team sees the target.</p>
+
+  <div class="two">
+    <div>
+      <!-- LENS ROOM full scene in his style -->
+      <svg width="100%" viewBox="0 0 360 300" fill="none">
+        <rect width="360" height="300" fill="#f0ebde"/>
+        <!-- back wall hatching like his pen texture -->
+        <g opacity="0.12" stroke="#1a1510" stroke-width="0.8">
+          <line x1="0" y1="40" x2="360" y2="48"/><line x1="0" y1="60" x2="360" y2="66"/>
+          <line x1="0" y1="80" x2="360" y2="84"/><line x1="0" y1="100" x2="360" y2="103"/>
+        </g>
+        <!-- inscriptions on back wall -->
+        <text x="30" y="55" font-family="Caveat" font-size="11" fill="rgba(100,80,50,0.45)" transform="rotate(-3,30,55)">the light shineth in darkness</text>
+        <text x="40" y="85" font-family="Caveat" font-size="10" fill="rgba(100,80,50,0.35)" transform="rotate(-2,40,85)">&amp; the darkness comprehended it not</text>
+        <!-- THE GREAT LENS — like his circular creature, mechanical -->
+        <circle cx="180" cy="150" r="80" fill="rgba(74,127,168,0.12)" stroke="#1a1510" stroke-width="2.5"/>
+        <circle cx="180" cy="150" r="62" fill="none" stroke="#4a7fa8" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <circle cx="180" cy="150" r="44" fill="rgba(74,127,168,0.1)" stroke="#1a1510" stroke-width="1.5"/>
+        <!-- lens segments like his concentric rings -->
+        <path d="M180 88 A62 62 0 0 1 242 150" stroke="rgba(196,98,45,0.4)" stroke-width="2" fill="none"/>
+        <path d="M242 150 A62 62 0 0 1 180 212" stroke="rgba(200,146,42,0.4)" stroke-width="2" fill="none"/>
+        <!-- the star at center, seen through lens -->
+        <circle cx="180" cy="150" r="26" fill="#c03030"/>
+        <circle cx="180" cy="150" r="18" fill="#e04838"/>
+        <circle cx="180" cy="150" r="9" fill="#ffd870"/>
+        <circle cx="177" cy="147" r="3" fill="#fff8e8"/>
+        <!-- star's little face (your motif) -->
+        <ellipse cx="173" cy="148" rx="2.5" ry="3" fill="#1a1510"/>
+        <ellipse cx="187" cy="148" rx="2.5" ry="3" fill="#1a1510"/>
+        <path d="M174 156 Q180 160 186 156" stroke="#1a1510" stroke-width="1.2" fill="none"/>
+        <!-- light beams sweeping out like his radiant lines -->
+        <path d="M180 150 L40 60 L60 90 Z" fill="rgba(200,146,42,0.06)"/>
+        <path d="M180 150 L320 70 L300 100 Z" fill="rgba(200,146,42,0.05)"/>
+        <!-- foreground: signal desk silhouette -->
+        <path d="M40 260 Q40 230 70 228 L150 228 Q160 240 158 260 Z" fill="rgba(26,21,16,0.15)" stroke="#1a1510" stroke-width="2"/>
+        <circle cx="70" cy="245" r="6" fill="none" stroke="#1a1510" stroke-width="1.5"/>
+        <circle cx="70" cy="245" r="2" fill="rgba(196,98,45,0.6)"/>
+        <rect x="90" y="240" width="40" height="14" fill="rgba(74,127,168,0.2)" stroke="#1a1510" stroke-width="1"/>
+        <!-- floor lines -->
+        <g opacity="0.2" stroke="#1a1510" stroke-width="1">
+          <line x1="0" y1="285" x2="360" y2="285"/>
+          <line x1="60" y1="285" x2="40" y2="270"/><line x1="160" y1="285" x2="150" y2="270"/>
+          <line x1="260" y1="285" x2="280" y2="270"/>
+        </g>
+      </svg>
+      <div class="label">Lens Room · full composition · Act 1 (warm)</div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:0.6rem;">How the layers work</h3>
+      <div class="card" style="margin-bottom:0.6rem;">
+        <h4 style="color:var(--blue);">Layer 1 — Inked line plate (2D)</h4>
+        <p style="font-size:0.88rem; margin:0;">Hand-drawn in your pen style, scanned, cleaned. The architecture, the inscriptions, the desk. This is the "ground truth" drawing.</p>
+      </div>
+      <div class="card" style="margin-bottom:0.6rem;">
+        <h4 style="color:var(--amber);">Layer 2 — Color wash (2D, under line)</h4>
+        <p style="font-size:0.88rem; margin:0;">Loose marker/crayon fills like your colored pages — never staying inside the lines. Multiplied beneath the ink.</p>
+      </div>
+      <div class="card" style="margin-bottom:0.6rem;">
+        <h4 style="color:var(--red);">Layer 3 — The star (could be 3D)</h4>
+        <p style="font-size:0.88rem; margin:0;">The one element that may be real-time 3D/shader: glows, flickers, pulses, casts light onto the 2D plates. The living heart in a drawn body.</p>
+      </div>
+      <div class="card">
+        <h4 style="color:var(--teal);">Layer 4 — Particle ash &amp; dust</h4>
+        <p style="font-size:0.88rem; margin:0;">Floating ink-dots (your dotted dissolution motif) drift through the room. Drawn as little hand-inked ovals, not generic sprites.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>The decay of a single room (the same plate across 5 acts)</h3>
+  <div class="three" style="grid-template-columns:1fr 1fr 1fr 1fr 1fr; gap:0.8rem;">
+    <div>
+      <svg width="100%" viewBox="0 0 80 90"><rect width="80" height="90" fill="#f0ebde"/><circle cx="40" cy="40" r="22" fill="#c03030"/><circle cx="40" cy="40" r="12" fill="#ffd870"/><g opacity="0.2"><line x1="0" y1="75" x2="80" y2="75" stroke="#1a1510"/></g></svg>
+      <div class="label" style="font-size:0.7rem;">Act 1 · bright, warm</div>
+    </div>
+    <div>
+      <svg width="100%" viewBox="0 0 80 90"><rect width="80" height="90" fill="#e8e0d0"/><circle cx="40" cy="40" r="20" fill="#a83030"/><circle cx="40" cy="40" r="9" fill="#d8a840"/><g opacity="0.2"><line x1="0" y1="75" x2="80" y2="75" stroke="#1a1510"/></g></svg>
+      <div class="label" style="font-size:0.7rem;">Act 2 · dimming</div>
+    </div>
+    <div>
+      <svg width="100%" viewBox="0 0 80 90"><rect width="80" height="90" fill="#ddd5c4"/><circle cx="40" cy="40" r="17" fill="#883030"/><circle cx="40" cy="40" r="6" fill="#a87830"/><circle cx="62" cy="25" r="1.5" fill="rgba(100,80,50,0.3)"/><circle cx="20" cy="60" r="1" fill="rgba(100,80,50,0.2)"/></svg>
+      <div class="label" style="font-size:0.7rem;">Act 3 · cooling, ash</div>
+    </div>
+    <div>
+      <svg width="100%" viewBox="0 0 80 90"><rect width="80" height="90" fill="#cfc8ba"/><circle cx="40" cy="40" r="13" fill="#5a2420"/><circle cx="40" cy="40" r="4" fill="#8a5020"/><circle cx="60" cy="28" r="2" fill="rgba(100,80,50,0.3)"/><circle cx="22" cy="58" r="1.5" fill="rgba(100,80,50,0.25)"/><circle cx="55" cy="62" r="1" fill="rgba(100,80,50,0.2)"/></svg>
+      <div class="label" style="font-size:0.7rem;">Act 4 · near dark</div>
+    </div>
+    <div>
+      <svg width="100%" viewBox="0 0 80 90"><rect width="80" height="90" fill="#1a1620"/><circle cx="40" cy="40" r="8" fill="rgba(200,146,42,0.25)"/><circle cx="40" cy="40" r="3" fill="#c8922a"/><text x="40" y="78" text-anchor="middle" font-family="Caveat" font-size="7" fill="rgba(200,146,42,0.5)">only light</text></svg>
+      <div class="label" style="font-size:0.7rem;">Act 5 · the dark</div>
+    </div>
+  </div>
+  <p class="anno">One drawing, five grades. You paint the plate once; the shader does the dying. This is the single biggest art-budget saver in the project.</p>
+</div>
+</div>
+
+<!-- ════════ PAGE 3 · PROPS, UI-AS-WORLD, THE SEAM ════════ -->
+<div class="page">
+<div class="inner">
+  <span class="tag">Art Bible · 02</span>
+  <h2>Props, Diegetic UI &amp; the 2D/3D Seam</h2>
+
+  <h3>Hand-drawn props (the keeper's tools)</h3>
+  <p>Every interactive object is a doodle with personality. Tools have faces or near-faces. They feel like they could blink.</p>
+
+  <div class="three" style="grid-template-columns:repeat(4,1fr); gap:1rem;">
+    <div>
+      <svg width="100%" viewBox="0 0 90 90"><rect width="90" height="90" fill="rgba(26,21,16,0.02)"/>
+        <!-- radio/signal desk -->
+        <rect x="18" y="35" width="54" height="40" rx="3" fill="rgba(74,127,168,0.1)" stroke="#1a1510" stroke-width="2"/>
+        <circle cx="32" cy="50" r="7" fill="none" stroke="#1a1510" stroke-width="1.5"/><circle cx="32" cy="50" r="2" fill="#c4622d"/>
+        <circle cx="50" cy="50" r="7" fill="none" stroke="#1a1510" stroke-width="1.5"/><line x1="50" y1="50" x2="54" y2="46" stroke="#1a1510" stroke-width="1.5"/>
+        <rect x="40" y="62" width="26" height="8" fill="rgba(196,98,45,0.2)" stroke="#1a1510" stroke-width="1"/>
+        <!-- antenna with wobble -->
+        <path d="M45 35 Q42 20 48 12" stroke="#1a1510" stroke-width="1.5" fill="none"/><circle cx="48" cy="11" r="2" fill="#c4622d"/>
+      </svg>
+      <div class="label">Radio desk</div>
+    </div>
+    <div>
+      <svg width="100%" viewBox="0 0 90 90"><rect width="90" height="90" fill="rgba(26,21,16,0.02)"/>
+        <!-- wiring panel / fuse box -->
+        <rect x="20" y="20" width="50" height="55" fill="rgba(100,80,50,0.06)" stroke="#1a1510" stroke-width="2"/>
+        <circle cx="33" cy="35" r="4" fill="none" stroke="#1a1510" stroke-width="1.2"/>
+        <circle cx="57" cy="35" r="4" fill="none" stroke="#1a1510" stroke-width="1.2"/>
+        <!-- wires, organic like his lines -->
+        <path d="M33 39 Q33 50 45 52 Q57 54 57 39" stroke="#c4622d" stroke-width="2" fill="none"/>
+        <path d="M33 39 Q40 60 57 58" stroke="#4a7fa8" stroke-width="1.5" fill="none"/>
+        <path d="M57 39 Q50 65 33 62" stroke="#7a5caa" stroke-width="1.5" fill="none"/>
+        <circle cx="45" cy="68" r="3" fill="rgba(196,98,45,0.4)"/>
+      </svg>
+      <div class="label">Wiring panel</div>
+    </div>
+    <div>
+      <svg width="100%" viewBox="0 0 90 90"><rect width="90" height="90" fill="rgba(26,21,16,0.02)"/>
+        <!-- grow-bed with sprout, his flower style -->
+        <path d="M18 60 Q18 50 30 50 L60 50 Q72 50 72 60 L72 72 L18 72 Z" fill="rgba(90,138,58,0.1)" stroke="#1a1510" stroke-width="2"/>
+        <!-- sprout -->
+        <path d="M45 50 Q45 38 45 30" stroke="#5a8a3a" stroke-width="2" fill="none"/>
+        <path d="M45 38 Q36 34 33 26" stroke="#5a8a3a" stroke-width="1.5" fill="none"/>
+        <ellipse cx="32" cy="25" rx="5" ry="3" fill="rgba(90,138,58,0.3)" stroke="#1a1510" stroke-width="1" transform="rotate(-30,32,25)"/>
+        <path d="M45 40 Q54 36 57 28" stroke="#5a8a3a" stroke-width="1.5" fill="none"/>
+        <ellipse cx="58" cy="27" rx="5" ry="3" fill="rgba(90,138,58,0.3)" stroke="#1a1510" stroke-width="1" transform="rotate(30,58,27)"/>
+        <!-- little soil dots -->
+        <circle cx="30" cy="64" r="1" fill="rgba(100,80,50,0.4)"/><circle cx="55" cy="66" r="1" fill="rgba(100,80,50,0.4)"/>
+      </svg>
+      <div class="label">Grow-bed</div>
+    </div>
+    <div>
+      <svg width="100%" viewBox="0 0 90 90"><rect width="90" height="90" fill="rgba(26,21,16,0.02)"/>
+        <!-- open book / codex, his manuscript feel -->
+        <path d="M20 30 Q45 24 45 30 L45 68 Q20 62 20 68 Z" fill="rgba(244,241,232,1)" stroke="#1a1510" stroke-width="2"/>
+        <path d="M70 30 Q45 24 45 30 L45 68 Q70 62 70 68 Z" fill="rgba(244,241,232,1)" stroke="#1a1510" stroke-width="2"/>
+        <line x1="26" y1="38" x2="40" y2="36" stroke="rgba(100,80,50,0.4)" stroke-width="0.8"/>
+        <line x1="26" y1="44" x2="40" y2="42" stroke="rgba(100,80,50,0.4)" stroke-width="0.8"/>
+        <line x1="26" y1="50" x2="40" y2="48" stroke="rgba(100,80,50,0.4)" stroke-width="0.8"/>
+        <line x1="50" y1="36" x2="64" y2="38" stroke="rgba(100,80,50,0.4)" stroke-width="0.8"/>
+        <line x1="50" y1="42" x2="64" y2="44" stroke="rgba(100,80,50,0.4)" stroke-width="0.8"/>
+        <!-- glowing initial -->
+        <circle cx="34" cy="34" r="3" fill="rgba(200,146,42,0.4)"/>
+      </svg>
+      <div class="label">Codex</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Diegetic UI — there is no HUD</h3>
+  <p>The interface lives <em>in the world.</em> No floating bars. The keeper reads the star's light to know how much time remains. Menus are physical objects.</p>
+  <div class="two">
+    <div class="card">
+      <h4 style="color:var(--gold);">The star IS the clock</h4>
+      <p style="font-size:0.9rem; margin:0;">Brightness = time left. Players learn to read it like weather. A subtle vignette of warm light around the screen edge brightens/dims with <code style="font-family:'JetBrains Mono';font-size:0.8rem;">star_energy</code>. No number ever shown.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--blue);">Menus are objects</h4>
+      <p style="font-size:0.9rem; margin:0;">Settings = the lens adjustment panel. Save = writing in the keeper's journal. Map = the navigation chart on the wall. Collection = the inscription archive. You never leave the fiction.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>The 2D/3D seam — where they meet</h3>
+  <p>The most important visual moment in the whole game: <strong>the porthole.</strong> Inside is 2D, warm, hand-drawn. Outside is 3D, cold, real-time. The window between them is where the two render styles touch.</p>
+  <div class="two">
+    <div>
+      <svg width="100%" viewBox="0 0 300 200" fill="none">
+        <!-- 2D interior side -->
+        <rect x="0" y="0" width="150" height="200" fill="#f0ebde"/>
+        <g opacity="0.12" stroke="#1a1510" stroke-width="0.8"><line x1="0" y1="40" x2="150" y2="44"/><line x1="0" y1="70" x2="150" y2="72"/><line x1="0" y1="100" x2="150" y2="101"/></g>
+        <text x="20" y="60" font-family="Caveat" font-size="9" fill="rgba(100,80,50,0.4)">God's heart</text>
+        <text x="25" y="74" font-family="Caveat" font-size="9" fill="rgba(100,80,50,0.35)">is our home</text>
+        <!-- 3D exterior side -->
+        <rect x="150" y="0" width="150" height="200" fill="#08060f"/>
+        <circle cx="180" cy="30" r="0.8" fill="white"/><circle cx="230" cy="20" r="1" fill="white" opacity="0.7"/>
+        <circle cx="270" cy="50" r="0.6" fill="white" opacity="0.6"/><circle cx="200" cy="80" r="0.5" fill="white" opacity="0.5"/>
+        <circle cx="260" cy="120" r="0.8" fill="white" opacity="0.7"/><circle cx="220" cy="160" r="0.6" fill="white" opacity="0.5"/>
+        <circle cx="285" cy="90" r="0.5" fill="white" opacity="0.4"/>
+        <!-- ship silhouette 3D side -->
+        <path d="M230 110 Q250 105 265 109 Q272 112 268 118 Q255 122 240 119 Z" fill="#12101c" stroke="#2a3040" stroke-width="1"/>
+        <!-- THE PORTHOLE straddling the seam -->
+        <circle cx="150" cy="100" r="55" fill="none" stroke="#1a1510" stroke-width="4"/>
+        <circle cx="150" cy="100" r="55" fill="none" stroke="rgba(200,98,45,0.3)" stroke-width="8"/>
+        <!-- porthole rivets, hand drawn -->
+        <circle cx="150" cy="46" r="3" fill="#1a1510"/><circle cx="204" cy="100" r="3" fill="#1a1510"/>
+        <circle cx="150" cy="154" r="3" fill="#1a1510"/><circle cx="96" cy="100" r="3" fill="#1a1510"/>
+        <text x="150" y="195" text-anchor="middle" font-family="Caveat" font-size="10" fill="var(--faded)">2D inside ▏ 3D outside</text>
+      </svg>
+      <div class="label">The porthole — the seam between drawn and rendered</div>
+    </div>
+    <div>
+      <h4>How to hide the seam</h4>
+      <p style="font-size:0.92rem;">The 3D void is deliberately <strong>under-detailed</strong> — mostly black, a few stars, a silhouette. This keeps it from looking "too real" next to the ink. A subtle ink-outline post-process (a cheap edge-detection shader) gives 3D objects a hand-drawn contour so the unicorn-ship reads like your drawings even in 3D.</p>
+      <p style="font-size:0.92rem;">Bonus: when a 3D ship docks and the keeper boards it, the camera pushes through the porthole and the ship interior <em>becomes 2D</em> — a drawn room. The transition sells the whole conceit.</p>
+      <div class="insc" style="margin-left:0;">"It's as real as this physical plane we walk around in." — your sketchbook, on the realm of spirit</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════ PAGE 4 · CREATURE & ENTITY SHEET ════════ -->
+<div class="page">
+<div class="inner">
+  <span class="tag">Art Bible · 03</span>
+  <h2>Entity Sheet — Who Lives in the Light</h2>
+  <p>Drawn straight from your bestiary: the breath-figures, the spirit-trees, the weeping animals, the crowned heart, the eye-creatures. Here's how each becomes a game entity.</p>
+
+  <div class="three">
+    <div class="card">
+      <svg width="100%" viewBox="0 0 110 130">
+        <!-- breath of god streaming figure -->
+        <path d="M55 125 Q53 100 52 80 Q51 60 53 42" stroke="rgba(100,80,50,0.35)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M58 125 Q60 100 61 80 Q62 60 60 42" stroke="rgba(100,80,50,0.25)" stroke-width="2.5" fill="none"/>
+        <path d="M50 122 Q46 98 44 78" stroke="rgba(100,80,50,0.2)" stroke-width="2" fill="none"/>
+        <!-- head wavy -->
+        <path d="M44 42 Q45 30 49 24 Q56 16 66 18 Q74 20 76 30 Q78 40 73 48 Q66 56 54 55 Q44 52 44 42Z" fill="var(--paper)" stroke="#1a1510" stroke-width="1.8"/>
+        <path d="M45 38 Q43 30 47 22" stroke="#1a1510" stroke-width="1.2" fill="none"/>
+        <circle cx="53" cy="36" r="3" fill="#1a1510"/><circle cx="65" cy="36" r="3" fill="#1a1510"/>
+        <!-- streaming hair -->
+        <path d="M45 28 Q30 22 20 28" stroke="rgba(100,80,50,0.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <h4 style="color:var(--gold);">The Breath</h4>
+      <p style="font-size:0.85rem; margin:0;">The keeper, and all prior keepers. Made of streaming lines. Animated in Spine with vertical-flow bones so the "body" ripples constantly like smoke.</p>
+    </div>
+    <div class="card">
+      <svg width="100%" viewBox="0 0 110 130">
+        <!-- crowned heart entity, his HEART+BLISS drawing -->
+        <path d="M55 100 Q30 75 30 55 Q30 38 45 38 Q53 38 55 48 Q57 38 65 38 Q80 38 80 55 Q80 75 55 100Z" fill="rgba(212,96,122,0.15)" stroke="#1a1510" stroke-width="2"/>
+        <!-- crown -->
+        <path d="M40 42 L42 28 L50 38 L55 26 L60 38 L68 28 L70 42Z" fill="rgba(200,146,42,0.2)" stroke="#1a1510" stroke-width="1.5"/>
+        <!-- face in heart -->
+        <circle cx="48" cy="60" r="2.5" fill="#1a1510"/><circle cx="62" cy="60" r="2.5" fill="#1a1510"/>
+        <path d="M48 70 Q55 75 62 70" stroke="#1a1510" stroke-width="1.2" fill="none"/>
+        <!-- little curl/breath -->
+        <path d="M55 80 Q52 86 56 90" stroke="rgba(100,80,50,0.4)" stroke-width="1" fill="none"/>
+      </svg>
+      <h4 style="color:var(--pink);">The Crowned Heart</h4>
+      <p style="font-size:0.85rem; margin:0;">Appears at moments of choice. "Before you can repair your relationship with others, repair it with yourself." A gentle guardian of the quarters.</p>
+    </div>
+    <div class="card">
+      <svg width="100%" viewBox="0 0 110 130">
+        <!-- the eye-faced barn-owl creature -->
+        <path d="M55 110 Q35 100 35 70 Q35 45 55 40 Q75 45 75 70 Q75 100 55 110Z" fill="var(--paper)" stroke="#1a1510" stroke-width="2"/>
+        <!-- big heart-shaped eyes like his owl -->
+        <path d="M48 60 Q42 52 44 64 Q46 72 48 66 Q50 72 52 64 Q54 52 48 60Z" fill="none" stroke="#1a1510" stroke-width="1.5"/>
+        <path d="M62 60 Q56 52 58 64 Q60 72 62 66 Q64 72 66 64 Q68 52 62 60Z" fill="none" stroke="#1a1510" stroke-width="1.5"/>
+        <circle cx="48" cy="62" r="2" fill="#1a1510"/><circle cx="62" cy="62" r="2" fill="#1a1510"/>
+        <!-- beak/mouth -->
+        <path d="M52 78 Q55 84 58 78" stroke="#1a1510" stroke-width="1.5" fill="none"/>
+        <!-- feather hatching -->
+        <g opacity="0.3" stroke="#1a1510" stroke-width="0.8">
+          <path d="M40 80 Q42 88 40 95"/><path d="M50 88 Q52 95 50 100"/><path d="M60 88 Q62 95 60 100"/><path d="M68 80 Q70 88 68 95"/>
+        </g>
+      </svg>
+      <h4 style="color:var(--violet);">The Watcher</h4>
+      <p style="font-size:0.85rem; margin:0;">Heart-eyed owl-thing. Lives in the rafters of the quarters. Does nothing but watch with love. Reacts to the keeper's dissolution — looks sadder, then more radiant.</p>
+    </div>
+  </div>
+
+  <div class="three" style="margin-top:1rem;">
+    <div class="card">
+      <svg width="100%" viewBox="0 0 110 130">
+        <!-- spirit-tree with flame leaves, his red-stream tree -->
+        <path d="M55 125 Q53 95 55 70 Q57 50 55 35" stroke="rgba(100,80,50,0.4)" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <!-- bark spiral -->
+        <circle cx="53" cy="90" r="5" fill="none" stroke="rgba(100,80,50,0.3)" stroke-width="1"/>
+        <!-- red lifeblood stream (his motif) -->
+        <path d="M55 110 Q48 90 52 70 Q55 55 53 40" stroke="#c03030" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- flame-leaf top -->
+        <path d="M55 35 Q45 22 48 10 Q52 18 55 14 Q58 18 62 10 Q65 22 55 35Z" fill="rgba(196,98,45,0.2)" stroke="#1a1510" stroke-width="1.5"/>
+        <path d="M40 40 Q32 30 36 22" stroke="#1a1510" stroke-width="1.2" fill="none"/>
+        <path d="M70 40 Q78 30 74 22" stroke="#1a1510" stroke-width="1.2" fill="none"/>
+      </svg>
+      <h4 style="color:var(--red);">The Burning Tree</h4>
+      <p style="font-size:0.85rem; margin:0;">Grows in the grow-bed if you tend it through the whole game. The red stream is its sap / its spirit. Burns without being consumed — a Mosaic image. The garden's secret.</p>
+    </div>
+    <div class="card">
+      <svg width="100%" viewBox="0 0 110 130">
+        <!-- weeping unicorn-guide -->
+        <path d="M30 95 Q35 75 55 72 Q78 70 82 88 Q84 102 68 108 Q45 110 35 100 Q28 96 30 95Z" fill="var(--paper)" stroke="#1a1510" stroke-width="2"/>
+        <path d="M62 72 Q67 55 72 42" stroke="#1a1510" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle cx="48" cy="88" r="4" fill="#1a1510"/><circle cx="49" cy="87" r="1.3" fill="white"/>
+        <path d="M46 94 Q44 102 42 108" stroke="#4a7fa8" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- little flowers below -->
+        <circle cx="40" cy="120" r="4" fill="none" stroke="rgba(100,80,50,0.3)" stroke-width="1"/><circle cx="40" cy="120" r="1.5" fill="rgba(200,146,42,0.3)"/>
+        <circle cx="58" cy="122" r="4" fill="none" stroke="rgba(100,80,50,0.3)" stroke-width="1"/>
+      </svg>
+      <h4 style="color:var(--blue);">The Weeping Guide</h4>
+      <p style="font-size:0.85rem; margin:0;">The keeper before you, who finished dissolving. Lives in the Star Chamber. Weeps flowers. Speaks only in your own sketchbook's lines.</p>
+    </div>
+    <div class="card">
+      <svg width="100%" viewBox="0 0 110 130">
+        <!-- the smiling star creature itself -->
+        <circle cx="55" cy="60" r="40" fill="#4a7fa8" stroke="#1a1510" stroke-width="2"/>
+        <ellipse cx="55" cy="22" rx="8" ry="4" fill="#c4622d" stroke="#1a1510" stroke-width="1"/>
+        <ellipse cx="90" cy="55" rx="7" ry="4" fill="#c4622d" stroke="#1a1510" stroke-width="1" transform="rotate(90,90,55)"/>
+        <ellipse cx="20" cy="55" rx="7" ry="4" fill="#c4622d" stroke="#1a1510" stroke-width="1" transform="rotate(90,20,55)"/>
+        <circle cx="55" cy="60" r="24" fill="#c03030" stroke="#1a1510" stroke-width="1.5"/>
+        <ellipse cx="46" cy="56" rx="4" ry="5" fill="#1a1510"/><ellipse cx="64" cy="56" rx="4" ry="5" fill="#1a1510"/>
+        <circle cx="47" cy="54" r="1.3" fill="white"/><circle cx="65" cy="54" r="1.3" fill="white"/>
+        <path d="M40 48 Q36 40 38 36" stroke="#1a1510" stroke-width="1.3" fill="none"/>
+        <path d="M70 48 Q74 40 72 36" stroke="#1a1510" stroke-width="1.3" fill="none"/>
+        <path d="M46 68 Q55 76 64 68" stroke="#1a1510" stroke-width="1.5" fill="none"/>
+      </svg>
+      <h4 style="color:var(--amber);">The Star Itself</h4>
+      <p style="font-size:0.85rem; margin:0;">Your original smiling-creature, now the heart of the game. It has moods. It dims. In the Star Chamber it whispers. It is not a metaphor for God — in the Eckhartian sense, it <em>is</em>.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ════════ PAGE 5 · GAMEPLAY MECHANICS CATALOG ════════ -->
+<div class="page">
+<div class="inner">
+  <span class="tag">Mechanics · The Work of Keeping</span>
+  <h2>Gameplay Systems — A Keeper's Day</h2>
+  <p>The genre is "cozy ritual sim meets narrative descent." A loop of daily labor that is secretly spiritual practice. Each system is satisfying on its own AND feeds the star / the dissolution arc. Rated by fun, effort, and priority.</p>
+
+  <div class="divider"></div>
+
+  <!-- REWIRING -->
+  <div class="mech">
+    <svg viewBox="0 0 80 80" fill="none">
+      <rect x="14" y="14" width="52" height="52" fill="rgba(100,80,50,0.05)" stroke="#1a1510" stroke-width="2"/>
+      <circle cx="26" cy="28" r="4" fill="none" stroke="#1a1510" stroke-width="1.3"/>
+      <circle cx="54" cy="28" r="4" fill="none" stroke="#1a1510" stroke-width="1.3"/>
+      <circle cx="26" cy="52" r="4" fill="none" stroke="#1a1510" stroke-width="1.3"/>
+      <circle cx="54" cy="52" r="4" fill="none" stroke="#1a1510" stroke-width="1.3"/>
+      <path d="M26 32 Q26 42 40 44 Q54 46 54 32" stroke="#c4622d" stroke-width="2" fill="none"/>
+      <path d="M26 32 Q40 60 54 56" stroke="#4a7fa8" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div>
+      <h3 style="color:var(--amber);">Rewiring the Lighthouse</h3>
+      <p style="font-size:0.92rem; margin-bottom:0.4rem;">A puzzle of routing the star's energy through a living circuit board. Drag glowing wires to connect the star to the lens, the engine, the grow-lights, the radio. <strong>Limited power</strong> — you can't run everything at once as the star dims. Do you keep the lens bright for ships, or the grow-lights on for food, or the radio warm for company? Spatial logic puzzle that's also a values puzzle.</p>
+      <p style="font-size:0.88rem; margin:0;"><em>Ties to your sketchbook:</em> "Think like an electrician. When a light doesn't glow, you fix the disconnection in the circuit." The keeper's literal trade (your goal: journeyman electrician) becomes the central puzzle.</p>
+      <span class="priority p-core">Core mechanic</span>
+    </div>
+    <div class="fun-meter">
+      <div>FUN</div><div class="dots" style="color:var(--amber);">●●●●●</div>
+      <div style="margin-top:0.4rem;">EFFORT</div><div class="dots" style="color:var(--faded);">●●●○○</div>
+    </div>
+  </div>
+
+  <!-- RADIO DESK -->
+  <div class="mech">
+    <svg viewBox="0 0 80 80" fill="none">
+      <rect x="16" y="34" width="48" height="34" rx="3" fill="rgba(74,127,168,0.1)" stroke="#1a1510" stroke-width="2"/>
+      <circle cx="30" cy="48" r="6" fill="none" stroke="#1a1510" stroke-width="1.3"/><line x1="30" y1="48" x2="34" y2="44" stroke="#1a1510" stroke-width="1.3"/>
+      <rect x="40" y="44" width="20" height="6" fill="rgba(196,98,45,0.3)" stroke="#1a1510" stroke-width="1"/>
+      <path d="M42 34 Q40 18 46 10" stroke="#1a1510" stroke-width="1.5" fill="none"/><circle cx="46" cy="9" r="2" fill="#c4622d"/>
+    </svg>
+    <div>
+      <h3 style="color:var(--blue);">The Radio Desk</h3>
+      <p style="font-size:0.92rem; margin-bottom:0.4rem;">Tune through the static of the void to find ship signals — and stranger things. A frequency dial; voices drift in and out. Some are distress calls (ship encounters). Some are old recordings from dead keepers. Some are... the star itself, learning to speak. <strong>Tuning is the discovery mechanic</strong> — patience rewarded with lore. You can also <em>transmit</em>: answer a ship, or send a prayer into the dark and wait to see if anything answers.</p>
+      <p style="font-size:0.88rem; margin:0;"><em>Mystic layer:</em> "You aren't praying to fill God — you pray to become a hollow pipe." Transmitting is prayer. You don't broadcast demands; you open a channel and become quiet.</p>
+      <span class="priority p-core">Core mechanic</span>
+    </div>
+    <div class="fun-meter">
+      <div>FUN</div><div class="dots" style="color:var(--amber);">●●●●○</div>
+      <div style="margin-top:0.4rem;">EFFORT</div><div class="dots" style="color:var(--faded);">●●○○○</div>
+    </div>
+  </div>
+
+  <!-- GROWING FOOD -->
+  <div class="mech">
+    <svg viewBox="0 0 80 80" fill="none">
+      <path d="M16 56 Q16 46 28 46 L52 46 Q64 46 64 56 L64 66 L16 66Z" fill="rgba(90,138,58,0.1)" stroke="#1a1510" stroke-width="2"/>
+      <path d="M40 46 Q40 32 40 26" stroke="#5a8a3a" stroke-width="2" fill="none"/>
+      <ellipse cx="30" cy="26" rx="6" ry="3.5" fill="rgba(90,138,58,0.3)" stroke="#1a1510" stroke-width="1" transform="rotate(-30,30,26)"/>
+      <ellipse cx="52" cy="28" rx="6" ry="3.5" fill="rgba(90,138,58,0.3)" stroke="#1a1510" stroke-width="1" transform="rotate(30,52,28)"/>
+    </svg>
+    <div>
+      <h3 style="color:var(--green);">Growing Food (the Hydro-Garden)</h3>
+      <p style="font-size:0.92rem; margin-bottom:0.4rem;">A small garden lit by the star's energy. Plant, water, harvest — a slow cozy rhythm. Food sustains the keeper (and any pilgrims who stay). But here's the twist: as the keeper dissolves, <strong>they need less and less food</strong>, and eventually the garden grows for the <em>guests</em>, not for you. The Burning Tree can grow here if tended faithfully across the whole game. Plants in your flower-doodle style.</p>
+      <p style="font-size:0.88rem; margin:0;"><em>Your sketchbook:</em> homesteading, garden, bees, chickens. The keeper's dream of a homestead, transposed to a lighthouse at the edge of space.</p>
+      <span class="priority p-second">Secondary</span>
+    </div>
+    <div class="fun-meter">
+      <div>FUN</div><div class="dots" style="color:var(--amber);">●●●●○</div>
+      <div style="margin-top:0.4rem;">EFFORT</div><div class="dots" style="color:var(--faded);">●●●○○</div>
+    </div>
+  </div>
+
+  <!-- STUDYING -->
+  <div class="mech">
+    <svg viewBox="0 0 80 80" fill="none">
+      <path d="M18 26 Q40 20 40 26 L40 60 Q18 54 18 60Z" fill="var(--paper)" stroke="#1a1510" stroke-width="2"/>
+      <path d="M62 26 Q40 20 40 26 L40 60 Q62 54 62 60Z" fill="var(--paper)" stroke="#1a1510" stroke-width="2"/>
+      <line x1="24" y1="33" x2="36" y2="31" stroke="rgba(100,80,50,0.4)" stroke-width="0.8"/><line x1="24" y1="39" x2="36" y2="37" stroke="rgba(100,80,50,0.4)" stroke-width="0.8"/>
+      <line x1="44" y1="31" x2="56" y2="33" stroke="rgba(100,80,50,0.4)" stroke-width="0.8"/><line x1="44" y1="37" x2="56" y2="39" stroke="rgba(100,80,50,0.4)" stroke-width="0.8"/>
+      <circle cx="30" cy="30" r="2.5" fill="rgba(200,146,42,0.4)"/>
+    </svg>
+    <div>
+      <h3 style="color:var(--violet);">Studying the Codices</h3>
+      <p style="font-size:0.92rem; margin-bottom:0.4rem;">The keeper can study books and inscriptions to <strong>unlock understanding</strong> — a skill-tree of contemplative insight, not combat stats. Learning "Detachment" lets you guide a ship without paying as steep a cost. Learning "The Hollow Pipe" lets the radio reach further. Knowledge is the upgrade system, and every node is a real mystical concept (apophasis, kenosis, theosis) explained in plain language.</p>
+      <p style="font-size:0.88rem; margin:0;"><em>Important:</em> studying takes the star's light (reading lamp) — so wisdom literally costs the same resource as everything else. You must choose to spend the dying light on learning.</p>
+      <span class="priority p-second">Secondary</span>
+    </div>
+    <div class="fun-meter">
+      <div>FUN</div><div class="dots" style="color:var(--amber);">●●●○○</div>
+      <div style="margin-top:0.4rem;">EFFORT</div><div class="dots" style="color:var(--faded);">●●○○○</div>
+    </div>
+  </div>
+
+  <!-- STAR TENDING RITUAL -->
+  <div class="mech">
+    <svg viewBox="0 0 80 80" fill="none">
+      <circle cx="40" cy="40" r="26" fill="rgba(200,60,30,0.12)" stroke="#1a1510" stroke-width="2"/>
+      <circle cx="40" cy="40" r="14" fill="#c03030"/><circle cx="40" cy="40" r="6" fill="#ffd870"/>
+      <path d="M40 14 L40 6" stroke="rgba(200,146,42,0.5)" stroke-width="1.5"/>
+      <path d="M40 66 L40 74" stroke="rgba(200,146,42,0.4)" stroke-width="1.5"/>
+      <path d="M14 40 L6 40" stroke="rgba(200,146,42,0.4)" stroke-width="1.5"/>
+      <path d="M66 40 L74 40" stroke="rgba(200,146,42,0.4)" stroke-width="1.5"/>
+    </svg>
+    <div>
+      <h3 style="color:var(--red);">Tending the Star (the Ritual)</h3>
+      <p style="font-size:0.92rem; margin-bottom:0.4rem;">The sacred core loop. A slow, rhythmic touch ceremony — tracing patterns of light, calibrating the lattice, "breathing" with the star (a tempo you match). Part rhythm game, part meditation. Done well, it steadies the star's decline. Haptics make it tactile. <strong>This is the one mechanic that must feel reverent, never gamey.</strong> No fail-buzzer; just light that holds, or light that flickers.</p>
+      <span class="priority p-core">Core mechanic</span>
+    </div>
+    <div class="fun-meter">
+      <div>FUN</div><div class="dots" style="color:var(--amber);">●●●●○</div>
+      <div style="margin-top:0.4rem;">EFFORT</div><div class="dots" style="color:var(--faded);">●●●○○</div>
+    </div>
+  </div>
+
+  <!-- READING WALLS -->
+  <div class="mech">
+    <svg viewBox="0 0 80 80" fill="none">
+      <rect x="14" y="14" width="52" height="52" fill="rgba(26,21,16,0.03)" stroke="rgba(100,80,50,0.3)" stroke-width="1.5"/>
+      <text x="20" y="30" font-family="Caveat" font-size="8" fill="rgba(100,80,50,0.5)">I pray God</text>
+      <text x="22" y="42" font-family="Caveat" font-size="8" fill="rgba(100,80,50,0.4)">rid me</text>
+      <text x="24" y="54" font-family="Caveat" font-size="8" fill="rgba(100,80,50,0.3)">of God</text>
+    </svg>
+    <div>
+      <h3 style="color:var(--gold);">Reading the Walls</h3>
+      <p style="font-size:0.92rem; margin-bottom:0.4rem;">Environmental lore-hunting. Tap/hold inscriptions to read them; some are hidden under paint, behind panels, only visible when the star flares or dims. Discovered inscriptions collect in the Archive. <strong>Meaning shifts with your dissolution stage</strong> — the same words re-highlight differently in Act 5 than Act 1. The walls are the game's deepest text layer.</p>
+      <span class="priority p-core">Core mechanic</span>
+    </div>
+    <div class="fun-meter">
+      <div>FUN</div><div class="dots" style="color:var(--amber);">●●●○○</div>
+      <div style="margin-top:0.4rem;">EFFORT</div><div class="dots" style="color:var(--faded);">●●○○○</div>
+    </div>
+  </div>
+
+  <!-- DRAWING / JOURNALING -->
+  <div class="mech">
+    <svg viewBox="0 0 80 80" fill="none">
+      <rect x="18" y="20" width="44" height="48" fill="var(--paper)" stroke="#1a1510" stroke-width="2"/>
+      <path d="M26 32 Q34 28 42 34 Q50 40 56 34" stroke="rgba(100,80,50,0.5)" stroke-width="1" fill="none"/>
+      <path d="M26 44 Q36 40 46 46" stroke="rgba(100,80,50,0.4)" stroke-width="1" fill="none"/>
+      <circle cx="50" cy="54" r="6" fill="none" stroke="rgba(196,98,45,0.4)" stroke-width="1"/>
+    </svg>
+    <div>
+      <h3 style="color:var(--teal);">The Keeper's Journal (drawing/writing)</h3>
+      <p style="font-size:0.92rem; margin-bottom:0.4rem;">The keeper keeps a sketchbook — yours, essentially. After events, the keeper draws what happened in your doodle style (the game generates a page from a library of your motifs). The player can leave their own marks too. <strong>This is the save system AND the emotional record.</strong> By the end, flipping back through the journal shows the keeper's slow dissolution drawn in their own changing hand.</p>
+      <p style="font-size:0.88rem; margin:0;"><em>Meta:</em> the whole game is framed as a found sketchbook. The credits are the last page.</p>
+      <span class="priority p-stretch">Stretch / signature</span>
+    </div>
+    <div class="fun-meter">
+      <div>FUN</div><div class="dots" style="color:var(--amber);">●●●●●</div>
+      <div style="margin-top:0.4rem;">EFFORT</div><div class="dots" style="color:var(--faded);">●●●●○</div>
+    </div>
+  </div>
+
+  <!-- TENDING GUESTS -->
+  <div class="mech">
+    <svg viewBox="0 0 80 80" fill="none">
+      <path d="M30 66 Q28 50 30 40 Q32 32 38 32 Q44 32 46 40 Q48 50 46 66" stroke="#1a1510" stroke-width="1.8" fill="rgba(100,80,50,0.05)"/>
+      <circle cx="38" cy="24" r="8" fill="var(--paper)" stroke="#1a1510" stroke-width="1.8"/>
+      <circle cx="35" cy="23" r="1.5" fill="#1a1510"/><circle cx="41" cy="23" r="1.5" fill="#1a1510"/>
+      <path d="M35 28 Q38 30 41 28" stroke="#1a1510" stroke-width="1" fill="none"/>
+      <path d="M52 50 Q60 48 62 54" stroke="#c4622d" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div>
+      <h3 style="color:var(--pink);">Caring for Guests</h3>
+      <p style="font-size:0.92rem; margin-bottom:0.4rem;">Some ships leave a passenger behind — a pilgrim, a child, a frightened soul. They live in the Lighthouse with you. Feed them, talk with them, give them a bunk. They have small needs and small gifts. The Lighthouse slowly fills with the souls you couldn't send all the way home — and that's not failure, that's <strong>communion.</strong> The empty monastery becomes a family.</p>
+      <p style="font-size:0.88rem; margin:0;"><em>Your sketchbook:</em> marriage, fatherhood, "see &amp; love them for who they are." The keeper learns love by keeping.</p>
+      <span class="priority p-second">Secondary</span>
+    </div>
+    <div class="fun-meter">
+      <div>FUN</div><div class="dots" style="color:var(--amber);">●●●●○</div>
+      <div style="margin-top:0.4rem;">EFFORT</div><div class="dots" style="color:var(--faded);">●●●●○</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>How they interlock (the economy of light)</h3>
+  <div class="card">
+    <p style="margin:0; font-size:0.95rem;">Every system draws from one resource: <strong>the star's light.</strong> The lens (ships), the grow-lights (food), the reading lamp (study), the radio (company), the warmth (guests). The star is always dying. You cannot run everything. <em>The game is the daily question of what the dying light is for.</em> That question is the whole spiritual point — and it's also just genuinely fun resource tension. The "rewiring" puzzle is where you make the choice physical.</p>
+  </div>
+
+  <div class="insc" style="margin-left:0; margin-top:1.5rem;">
+    "For the sake of your own sanity, our world's future &amp; the enlightenment of a prodigal planet — I beg you, come home."
+    <br><span style="font-size:0.85rem; color:var(--faded);">— your sketchbook · the radio's final transmission, if the player ever sends one</span>
+  </div>
+</div>
+</div>
+
+<!-- ════════ PAGE 6 · STYLE TECHNIQUE NOTES ════════ -->
+<div class="page">
+<div class="inner">
+  <span class="tag">Art Bible · 04 · Production</span>
+  <h2>Making the Ink Move</h2>
+  <p>Practical notes for getting your hand-drawn style to animate and run on a phone.</p>
+
+  <div class="two">
+    <div class="card">
+      <h4 style="color:var(--blue);">The "living line" technique</h4>
+      <p style="font-size:0.9rem; margin:0;">Draw each line 2–3 times with slight variation; cycle the frames at ~6fps under everything. This gives the classic "boiling line" look (like Bill Plympton / your own restless pen) so even still rooms feel hand-alive. Cheap, iconic, on-brand.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--amber);">Spine for figures, boil for backgrounds</h4>
+      <p style="font-size:0.9rem; margin:0;">Characters (keeper, creatures) = Spine skeletal rigs for fluid motion. Backgrounds = the boiling-line loop. Two techniques, one look, because both share the wobbling ink contour.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--green);">Color stays "outside the lines"</h4>
+      <p style="font-size:0.9rem; margin:0;">Your crayon/marker fills bleed past the ink. Recreate by drawing color on a separate layer, offset and feathered, multiplied under the line. Never use a fill-bucket. The imperfection is the signature.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--violet);">Paper is a character</h4>
+      <p style="font-size:0.9rem; margin:0;">The dot-grid sketchbook texture shows through everything at low opacity. Spiral binding visible at screen edges in menus. The player is always aware they're inside a notebook someone kept while praying.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>So: 2D or 3D? — the recommendation</h3>
+  <div class="card" style="border-left:3px solid var(--amber);">
+    <p style="margin-bottom:0.6rem;"><strong>Mostly 2D, with 3D as a special effect.</strong> Build the whole game as 2D hand-drawn (interiors, characters, props, UI). Reserve 3D for exactly two things:</p>
+    <p style="margin-bottom:0.4rem;">① <strong>The void outside the porthole</strong> — sparse 3D star fields and ship silhouettes, kept deliberately minimal and ink-outlined so they don't clash.</p>
+    <p style="margin:0;">② <strong>The star itself</strong> — a real-time shader/3D glow that lights the 2D rooms dynamically. The one truly alive, dimensional thing in a drawn world. Thematically perfect: the divine is the only thing with true depth; everything else is the keeper's drawing of it.</p>
+  </div>
+  <p class="anno" style="margin-top:1rem;">This keeps the art budget sane, plays to your actual strengths (the sketchbook), runs great on phones, and makes the rare 3D moments genuinely awe-striking by contrast.</p>
+
+  <div style="text-align:center; margin-top:2.5rem;">
+    <svg width="240" height="50" viewBox="0 0 240 50">
+      <path d="M10 25 Q60 8 120 25 Q180 42 230 25" stroke="rgba(100,80,50,0.25)" stroke-width="1.5" fill="none"/>
+      <text x="120" y="30" text-anchor="middle" font-family="Caveat" font-size="13" fill="var(--faded)">draw it like you mean it</text>
+    </svg>
+  </div>
+</div>
+</div>
+
+</body>
+</html>
