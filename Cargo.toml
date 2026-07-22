@@ -1,0 +1,23 @@
+[package]
+name = "the_last_lighthouse"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "the_last_lighthouse"
+# cdylib is unused on desktop but required later for the Android/WASM targets
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+bevy = "0.16"
+
+# Keep our own code fast to recompile, but optimize dependencies (Bevy is
+# unusably slow in a pure debug build).
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
